@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nusrat ❤️</title>
+
+<style>
+/* ================= BACKGROUND ================= */
+#bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(205,180,219,0.12), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(244,182,194,0.12), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,0.05), transparent 50%);
+  animation: drift 26s ease-in-out infinite alternate;
+  z-index:-1;
+}
+@keyframes drift{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-45px) scale(1.07)}
+}
+
+/* ================= GLOW TEXT ================= */
+@keyframes glowShift{
+  0%{
+    color:#f4b6c2;
+    text-shadow:0 0 12px rgba(244,182,194,.45);
+  }
+  50%{
+    color:#cdb4db;
+    text-shadow:0 0 26px rgba(205,180,219,.6);
+  }
+  100%{
+    color:#f4b6c2;
+    text-shadow:0 0 12px rgba(244,182,194,.45);
+  }
+}
+.glow-text{
+  animation:glowShift 6s ease-in-out infinite;
+}
+
+/* ================= BASE ================= */
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+.hidden{display:none}
+p{
+  max-width:760px;
+  line-height:2;
+  font-size:18px;
+  opacity:0;
+  transition:opacity 1.6s;
+}
+.show{opacity:1}
+
+/* ================= BUTTONS ================= */
+button{
+  margin-top:35px;
+  padding:14px 38px;
+  border:none;
+  border-radius:40px;
+  font-size:17px;
+  cursor:pointer;
+  background:#ff8fa3;
+  color:white;
+  transition:transform .6s, opacity .6s;
+}
+button:hover{transform:scale(1.05)}
+
+/* ================= HEART GAME ================= */
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:fall 7s linear;
+  cursor:pointer;
+}
+@keyframes fall{
+  from{top:-40px}
+  to{top:110vh}
+}
+
+/* ================= FLIP CARDS ================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,80px);
+  gap:18px;
+  margin-top:30px;
+}
+.card{
+  width:80px;
+  height:100px;
+  background:#222;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  cursor:pointer;
+  transition:transform .4s;
+}
+.card:hover{transform:scale(1.05)}
+.card.flipped{
+  background:#ff8fa3;
+  color:black;
+}
+
+/* ================= CHOICES ================= */
+.choice-wrap{
+  display:flex;
+  gap:28px;
+  margin-top:40px;
+}
+
+/* ================= FINALE ================= */
+#finale{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+}
+#finalText{
+  position:absolute;
+  top:40%;
+  width:100%;
+  font-size:42px;
+}
+
+/* ================= ROSES ================= */
+.rose{
+  position:absolute;
+  top:-40px;
+  font-size:26px;
+  animation:roseFall linear forwards;
+}
+@keyframes roseFall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+/* ===== MOBILE FIX FOR VALENTINE BUTTONS ===== */
+@media (max-width: 768px) {
+  #finalText {
+    top: 30%;              /* move text a bit up on mobile */
+    font-size: 34px;       /* slightly smaller for safety */
+  }
+
+  #valentine {
+    margin-top: 200px !important; /* push buttons clearly below text */
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div id="bg"></div>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_9e7cddcbb4.mp3">
+</audio>
+
+<!-- CHAPTER 1 -->
+<section id="c1">
+  <p id="c1a" class="glow-text">We didn’t arrive loudly.</p>
+  <p id="c1b" class="glow-text">We arrived gently.</p>
+  <p id="c1c" class="glow-text">Somewhere between ordinary moments, we found us.</p>
+  <button id="c1btn" class="hidden">Stay a little longer…</button>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="c2" class="hidden">
+  <p class="glow-text">What we built didn’t rush to become anything.</p>
+  <p class="glow-text">It grew quietly, from comfort, from kindness.</p>
+  <p class="glow-text">Somehow, without trying, we became home.</p>
+  <button id="c2btn">Next memory…</button>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="c3" class="hidden">
+  <p class="glow-text">Somewhere along the way, love became light.</p>
+  <p class="glow-text">It felt playful. It felt warm.</p>
+  <button id="playBtn">Let’s play for a moment 💖</button>
+</section>
+
+<!-- HEART GAME -->
+<section id="game" class="hidden"></section>
+
+<!-- FLIP CARDS -->
+<section id="cards" class="hidden">
+  <p class="glow-text">Each memory carries a feeling.</p>
+  <div class="grid" id="grid"></div>
+  <p id="cardMessage" class="glow-text" style="margin-top:30px;display:none;"></p>
+  <button id="cardsBtn" class="hidden">That meant something…</button>
+</section>
+
+<!-- CHOOSE US -->
+<section id="choose" class="hidden">
+  <p id="chooseLine" class="glow-text show"></p>
+  <div class="choice-wrap">
+    <button id="choiceA"></button>
+    <button id="choiceB"></button>
+  </div>
+</section>
+
+<!-- QUIET -->
+<section id="quiet" class="hidden">
+  <p class="glow-text">Love didn’t arrive as a question.</p>
+  <p class="glow-text">It arrived as an answer.</p>
+  <button id="finalBtn">There’s one last thing…</button>
+</section>
+
+<!-- FINALE -->
+<div id="finale">
+  <div id="finalText" class="glow-text">I love you, Nusrat ❤️</div>
+
+  <div id="valentine" class="hidden" style="margin-top:120px;">
+    <p class="glow-text" style="font-size:22px;">Will you be my Valentine? 💌</p>
+    <div class="choice-wrap">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+    <p id="tease" class="glow-text" style="margin-top:20px;"></p>
+  </div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+/* intro */
+setTimeout(()=>c1a.classList.add("show"),1000);
+setTimeout(()=>c1b.classList.add("show"),3500);
+setTimeout(()=>c1c.classList.add("show"),6000);
+setTimeout(()=>c1btn.classList.remove("hidden"),8500);
+
+c1btn.onclick=()=>{
+  music.play();
+  c1.style.display="none";
+  c2.classList.remove("hidden");
+  document.querySelectorAll("#c2 p").forEach((p,i)=>setTimeout(()=>p.classList.add("show"),i*1500));
+};
+
+c2btn.onclick=()=>{
+  c2.style.display="none";
+  c3.classList.remove("hidden");
+  document.querySelectorAll("#c3 p").forEach((p,i)=>setTimeout(()=>p.classList.add("show"),i*1500));
+};
+
+/* heart game */
+playBtn.onclick=()=>{
+  c3.style.display="none";
+  game.classList.remove("hidden");
+  for(let i=0;i<6;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*90+"%";
+    h.onclick=()=>{
+      h.remove();
+      game.style.display="none";
+      cards.classList.remove("hidden");
+      setupCards();
+    };
+    document.body.appendChild(h);
+  }
+};
+
+/* FIXED FLIP GAME */
+const quotes=[
+  "With you, silence feels kind.",
+  "We don’t search for love — we live in it.",
+  "You feel like home.",
+  "Us was always enough."
+];
+let flipped=[],matched=0;
+
+function setupCards(){
+  const all=[...quotes,...quotes].sort(()=>Math.random()-0.5);
+  grid.innerHTML="";
+  flipped=[];
+  matched=0;
+  cardMessage.style.display="none";
+  cardsBtn.classList.add("hidden");
+
+  all.forEach(text=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.dataset.text=text;
+
+    card.onclick=()=>{
+      if(card.classList.contains("flipped")||flipped.length===2)return;
+      card.classList.add("flipped");
+      card.innerText="✨";
+      flipped.push(card);
+
+      if(flipped.length===2){
+        const [a,b]=flipped;
+        if(a.dataset.text===b.dataset.text){
+          matched++;
+          showMessage(a.dataset.text);
+          flipped=[];
+          if(matched===quotes.length){
+            setTimeout(()=>cardsBtn.classList.remove("hidden"),2000);
+          }
+        }else{
+          setTimeout(()=>{
+            a.classList.remove("flipped");b.classList.remove("flipped");
+            a.innerText="";b.innerText="";
+            flipped=[];
+          },1100);
+        }
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+
+function showMessage(text){
+  cardMessage.innerText=text;
+  cardMessage.style.display="block";
+  cardMessage.style.opacity=0;
+  setTimeout(()=>cardMessage.style.opacity=1,100);
+}
+
+cardsBtn.onclick=()=>{
+  cards.style.display="none";
+  startChooseUs();
+};
+
+/* choose us */
+const chooseData=[
+ {l:"If we had to choose again…",a:"Us, always",b:"Us, without doubt",r:"We never really hesitated."},
+ {l:"And if the world felt heavy…",a:"We stay",b:"We hold each other",r:"Leaving was never an option."},
+ {l:"When everything felt uncertain…",a:"We trust",b:"We remain",r:"Love felt safest here."}
+];
+let ci=0;
+function startChooseUs(){
+  choose.classList.remove("hidden");
+  renderChoose();
+}
+function renderChoose(){
+  chooseLine.innerText=chooseData[ci].l;
+  choiceA.innerText=chooseData[ci].a;
+  choiceB.innerText=chooseData[ci].b;
+}
+choiceA.onclick=choiceB.onclick=()=>{
+  const p=document.createElement("p");
+  p.classList.add("show","glow-text");
+  p.innerText=chooseData[ci].r;
+  choose.appendChild(p);
+  setTimeout(()=>{
+    p.remove();
+    ci++;
+    if(ci<chooseData.length)renderChoose();
+    else{
+      choose.style.display="none";
+      quiet.classList.remove("hidden");
+      document.querySelectorAll("#quiet p").forEach((p,i)=>setTimeout(()=>p.classList.add("show"),i*1500));
+    }
+  },2600);
+};
+
+/* finale */
+finalBtn.onclick=()=>{
+  quiet.style.display="none";
+  finale.style.display="block";
+  for(let i=0;i<26;i++){
+    const r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"%";
+    r.style.animationDuration=6+Math.random()*4+"s";
+    finale.appendChild(r);
+  }
+  setTimeout(()=>valentine.classList.remove("hidden"),4200);
+};
+
+/* playful no */
+let noCount=0;
+noBtn.onclick=()=>{
+  noCount++;
+  noBtn.style.transform=`translate(${22*noCount}px,${-16*noCount}px)`;
+  const msgs=[
+    "Hmm… that didn’t feel right.",
+    "We already know the answer, don’t we?",
+    "Some questions carry their own truth."
+  ];
+  tease.innerText=msgs[Math.min(noCount-1,msgs.length-1)];
+  if(noCount>=3)noBtn.style.opacity=0;
+};
+
+yesBtn.onclick=()=>{
+  valentine.innerHTML="<p class='glow-text' style='font-size:24px;margin-top:40px;'>Us. Today. Tomorrow. Always.</p>";
+};
+</script>
+</body>
+</html>
